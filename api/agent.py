@@ -463,6 +463,7 @@ class RealTimeAgent:
         return {
             "session_id": session_id,
             "response": response_text,
+            "text": response_text,
             "language": lang,
             "reasoning": reasoning_trace,
             "tools": tool_call_log,

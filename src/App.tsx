@@ -176,9 +176,10 @@ export default function App() {
   const handleAgentEvent = (msg: any) => {
     if (msg.event === 'agent_response') {
       const ttsStart = performance.now();
+      const responseText = msg.text || msg.response || "";
       
       // Update dialogue chat state
-      setMessages(prev => [...prev, { sender: 'agent', text: msg.text }]);
+      setMessages(prev => [...prev, { sender: 'agent', text: responseText }]);
       
       // Load diagnostic traces
       if (msg.reasoning) {
@@ -200,7 +201,7 @@ export default function App() {
       const synth = window.speechSynthesis;
       synth.cancel(); // Clears any leftover synthesis queue
 
-      const utterance = new SpeechSynthesisUtterance(msg.text);
+      const utterance = new SpeechSynthesisUtterance(responseText);
       
       // Select appropriate regional language voice
       if (msg.language === 'Hindi') utterance.lang = 'hi-IN';
